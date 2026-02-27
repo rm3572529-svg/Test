@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="description" content="Game Aura by Raj – Ultimate Gamer & Creator AI Ecosystem. Stylish names, bios, YouTube titles, Instagram captions.">
+<meta name="keywords" content="game names, stylish names, free fire names, pubg names, creator tools, youtube seo, instagram captions, game aura">
+<meta name="theme-color" content="#7b5cff">
+<title>Game Aura by Raj – Gamer & Creator AI Ecosystem</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Nunito:wght@300;400;600;700;800&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PWA Install Banner -->
+<div id="pwa-banner" class="pwa-banner hidden">
+  <span>📱 Install Game Aura as App</span>
+  <button onclick="installPWA()" class="btn-pwa-install">Install</button>
+  <button onclick="dismissPWA()" class="btn-pwa-dismiss">✕</button>
+</div>
+
+<!-- Maintenance Overlay -->
+<div id="maintenance-overlay" class="maintenance-overlay hidden">
+  <div class="maintenance-card">
+    <div class="maintenance-icon">⚙️</div>
+    <h2>Website Under Maintenance</h2>
+    <p>We are upgrading to <strong>Ultra VIP Version.</strong></p>
+    <div class="maintenance-timer" id="maintenance-timer">02:00:00</div>
+    <p class="maintenance-sub">Back soon with something epic!</p>
+    <button class="btn-notify" onclick="notifyMe()">🔔 Notify Me</button>
+  </div>
+</div>
+
+<!-- TOP NOTICE BAR -->
+<div class="top-notice">
+  <div class="notice-inner">
+    <span class="verified-badge">✔ VERIFIED SAFE</span>
+    <span class="notice-text">⚡ Our Design Names are 100% Game-Compatible &amp; Safe</span>
+    <span class="badge-safe">Verified Safe Text Generator</span>
+    <span class="unicode-badge">✔ Unicode-based &amp; game-friendly</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">🎮</span>
+      <div class="logo-text">
+        <span class="logo-main">GAME AURA</span>
+        <span class="logo-sub">BY RAJ</span>
+      </div>
+    </div>
+    <nav class="nav-desktop">
+      <a href="#names" class="nav-link">Names</a>
+      <a href="#bios" class="nav-link">Bios</a>
+      <a href="#creator" class="nav-link creator-link">🚀 Creator Studio</a>
+      <a href="pages.html" class="nav-link">More</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu hidden" id="mobile-menu">
+    <a href="#names" onclick="closeMenu()">⚡ Name Generator</a>
+    <a href="#bios" onclick="closeMenu()">📝 Bio Generator</a>
+    <a href="#creator" onclick="closeMenu()">🚀 Creator Studio</a>
+    <a href="#promo" onclick="closeMenu()">❤️ Follow Us</a>
+    <a href="pages.html#faq" onclick="closeMenu()">❓ FAQ</a>
+    <a href="pages.html#contact" onclick="closeMenu()">📬 Contact</a>
+    <a href="pages.html#how-to-use" onclick="closeMenu()">📖 How To Use</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🌟 Ultra VIP Edition</div>
+    <h1 class="hero-title">
+      <span class="hero-t1">GAME AURA</span>
+      <span class="hero-t2">BY RAJ</span>
+    </h1>
+    <p class="hero-subtitle">Ultimate Gamer &amp; Creator AI Ecosystem</p>
+    <p class="hero-desc">Stylish Names · Smart Bios · Creator Tools · AI Content Generator</p>
+    <div class="hero-btns">
+      <a href="#names" class="btn-hero-primary">⚡ Generate Names</a>
+      <a href="#creator" class="btn-hero-secondary">🚀 Creator Studio</a>
+    </div>
+  </div>
+
+  <!-- LIVE STATS -->
+  <div class="live-stats">
+    <div class="stat-card">
+      <div class="stat-dot live-dot"></div>
+      <div class="stat-num" id="live-users">0</div>
+      <div class="stat-label">Live Users</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-dot online-dot"></div>
+      <div class="stat-num" id="online-now">0</div>
+      <div class="stat-label">Online Now</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="daily-gen">0</div>
+      <div class="stat-label">Generated Today</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num countdown-num" id="countdown-timer">--:--</div>
+      <div class="stat-label">Next Update</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num countdown-num" id="trending-reset">--:--</div>
+      <div class="stat-label">Trending Reset</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED NAME STRIP -->
+<section class="featured-strip">
+  <div class="container">
+    <div class="featured-card">
+      <div class="featured-left">
+        <span class="feat-badge">⭐ Daily Featured</span>
+        <div class="featured-name" id="featured-name">Loading...</div>
+        <div class="feat-tags">
+          <span class="ftag">🔥 Top Rated Today</span>
+          <span class="ftag">📈 Trending India</span>
+          <span class="ftag">⚡ Most Copied</span>
+        </div>
+      </div>
+      <div class="featured-right">
+        <button class="btn-copy-feat" onclick="copyFeatured()">📋 Copy</button>
+        <button class="btn-lucky" onclick="luckyName()">🎲 Lucky</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAME GENERATOR -->
+<section class="section" id="names">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">⚡ Stylish Name Generator</h2>
+      <p class="section-sub">500+ Names · 300+ Unicode Styles · VIP Copy</p>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs" id="name-filters">
+      <button class="filter-tab active" data-cat="all" onclick="filterNames('all',this)">All</button>
+      <button class="filter-tab" data-cat="royal" onclick="filterNames('royal',this)">👑 Royal</button>
+      <button class="filter-tab" data-cat="attitude" onclick="filterNames('attitude',this)">😤 Attitude</button>
+      <button class="filter-tab" data-cat="cute" onclick="filterNames('cute',this)">🌸 Cute</button>
+      <button class="filter-tab" data-cat="pro" onclick="filterNames('pro',this)">🏆 Pro</button>
+      <button class="filter-tab" data-cat="clan" onclick="filterNames('clan',this)">⚔️ Clan</button>
+      <button class="filter-tab" data-cat="boys" onclick="filterNames('boys',this)">💙 Boys</button>
+      <button class="filter-tab" data-cat="girls" onclick="filterNames('girls',this)">💖 Girls</button>
+      <button class="filter-tab" data-cat="love" onclick="filterNames('love',this)">❤️ Love</button>
+      <button class="filter-tab" data-cat="sad" onclick="filterNames('sad',this)">💔 Sad</button>
+      <button class="filter-tab" data-cat="aesthetic" onclick="filterNames('aesthetic',this)">✨ Aesthetic</button>
+      <button class="filter-tab" data-cat="anime" onclick="filterNames('anime',this)">🌸 Anime</button>
+      <button class="filter-tab" data-cat="mythical" onclick="filterNames('mythical',this)">🐉 Mythical</button>
+    </div>
+
+    <!-- CUSTOMIZE PANEL -->
+    <div class="customize-panel">
+      <div class="customize-header" onclick="toggleCustomize()">
+        <span>🎨 Advanced Customization Panel</span>
+        <span class="chevron" id="cust-chevron">▼</span>
+      </div>
+      <div class="customize-body hidden" id="cust-body">
+        <div class="cust-grid">
+          <div class="cust-group">
+            <label>Font Style</label>
+            <select id="font-style" onchange="previewCustom()">
+              <option value="0">Normal</option>
+              <option value="1">𝗕𝗼𝗹𝗱</option>
+              <option value="2">𝘐𝘵𝘢𝘭𝘪𝘤</option>
+              <option value="3">𝙼𝚘𝚗𝚘</option>
+              <option value="4">𝕯𝖔𝖚𝖇𝖑𝖊 𝕾𝖙𝗿𝖔𝗸𝖊</option>
+              <option value="5">ꜱᴍᴀʟʟ ᴄᴀᴘꜱ</option>
+              <option value="6">Ⓑⓤⓑⓑⓛⓔ</option>
+              <option value="7">𝓒𝓾𝓻𝓼𝓲𝓿𝓮</option>
+              <option value="8">𝔻𝕠𝕦𝕓𝕝𝕖</option>
+              <option value="9">ｆｕｌｌｗｉｄｔｈ</option>
+              <option value="10">ᵗⁱⁿʸ ˢᵘᵖᵉʳ</option>
+              <option value="11">Ｗｉｄｅ</option>
+              <option value="12">G̲o̲t̲h̲i̲c̲</option>
+            </select>
+          </div>
+          <div class="cust-group">
+            <label>Front Symbol</label>
+            <select id="front-sym">
+              <option value="">None</option>
+              <option value="꧁">꧁</option><option value="⚡">⚡</option>
+              <option value="🔥">🔥</option><option value="👑">👑</option>
+              <option value="⚔️">⚔️</option><option value="🌙">🌙</option>
+              <option value="✦">✦</option><option value="༺">༺</option>
+              <option value="「">「</option><option value="【">【</option>
+              <option value="〖">〖</option><option value="❰">❰</option>
+              <option value="🐉">🐉</option><option value="🦋">🦋</option>
+              <option value="★彡">★彡</option><option value="•͡˘">•͡˘</option>
+            </select>
+          </div>
+          <div class="cust-group">
+            <label>Back Symbol</label>
+            <select id="back-sym">
+              <option value="">None</option>
+              <option value="꧂">꧂</option><option value="⚡">⚡</option>
+              <option value="🔥">🔥</option><option value="👑">👑</option>
+              <option value="⚔️">⚔️</option><option value="🌙">🌙</option>
+              <option value="✦">✦</option><option value="༻">༻</option>
+              <option value="」">」</option><option value="】">】</option>
+              <option value="〗">〗</option><option value="❱">❱</option>
+              <option value="🐉">🐉</option><option value="🦋">🦋</option>
+              <option value="彡★">彡★</option><option value="˘͡•">˘͡•</option>
+            </select>
+          </div>
+          <div class="cust-group">
+            <label>Border Frame</label>
+            <select id="border-frame">
+              <option value="">None</option>
+              <option value="stars">✦ Star Frame ✦</option>
+              <option value="fire">🔥══ Fire ══🔥</option>
+              <option value="crown">👑══ Crown ══👑</option>
+              <option value="dragon">〚 Dragon 〛</option>
+              <option value="elite">꧁༒☬ Elite ☬༒꧂</option>
+              <option value="wing">》Wing《</option>
+              <option value="double">⊱ Double ⊰</option>
+              <option value="arrow">↠ Arrow ↞</option>
+              <option value="mythical">⟦ Mythical ⟧</option>
+            </select>
+          </div>
+          <div class="cust-group">
+            <label>Emoji Layer</label>
+            <select id="emoji-layer">
+              <option value="">None</option>
+              <option value="game">🎮🕹️</option>
+              <option value="fire">🔥💥</option>
+              <option value="royal">👑💎</option>
+              <option value="love">❤️💕</option>
+              <option value="star">⭐✨</option>
+              <option value="sword">⚔️🛡️</option>
+              <option value="skull">💀☠️</option>
+              <option value="angel">😇🕊️</option>
+              <option value="moon">🌙🌟</option>
+              <option value="dragon">🐉🔮</option>
+            </select>
+          </div>
+          <div class="cust-group">
+            <label>Text Effect</label>
+            <select id="text-effect">
+              <option value="">None</option>
+              <option value="glow">✨ Glow</option>
+              <option value="shadow">🌑 Shadow</option>
+              <option value="outline">◻ Outline</option>
+              <option value="double">🔲 Double Layer</option>
+              <option value="gradient">🌈 Gradient</option>
+            </select>
+          </div>
+        </div>
+        <div class="cust-input-row">
+          <input type="text" id="custom-name-input" placeholder="Type your name here..." oninput="previewCustom()" maxlength="20">
+          <div class="cust-preview" id="cust-preview">Preview</div>
+          <div class="cust-btns">
+            <button class="btn-apply" onclick="applyCustomName()">Apply Style ✦</button>
+            <button class="btn-multi-stack" onclick="multiStackSymbols()">⊞ Stack Symbols</button>
+          </div>
+        </div>
+        <div class="compat-row">
+          <span>🎮 Game Compatibility:</span>
+          <div class="compat-bar"><div class="compat-fill" id="compat-fill" style="width:0%"></div></div>
+          <span id="compat-text">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GENERATE CONTROLS -->
+    <div class="gen-controls">
+      <button class="btn-generate pulse-btn" onclick="generateNames()">
+        <span class="shine"></span>⚡ Generate 100+ Names
+      </button>
+      <button class="btn-outline" onclick="generateNames(true)">🎲 Random Style</button>
+    </div>
+
+    <!-- NAMES GRID -->
+    <div class="names-grid" id="names-grid"></div>
+
+    <div class="load-more-wrap">
+      <button class="btn-load-more" id="load-more-btn" onclick="loadMoreNames()">Load More ↓</button>
+    </div>
+
+    <!-- RECENTLY GENERATED -->
+    <div class="recent-section">
+      <h3>🕐 Recently Generated</h3>
+      <div class="recent-list" id="recent-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BIO GENERATOR -->
+<section class="section section-alt" id="bios">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">📝 Bio Generator</h2>
+      <p class="section-sub">Short · Sharp · Savage – 50 bios per category</p>
+    </div>
+
+    <div class="bio-plat-tabs">
+      <button class="bpt active" data-plat="freefire" onclick="selectBioPlatform('freefire',this)">🔥 Free Fire</button>
+      <button class="bpt" data-plat="pubg" onclick="selectBioPlatform('pubg',this)">🎯 PUBG</button>
+      <button class="bpt" data-plat="instagram" onclick="selectBioPlatform('instagram',this)">📸 Instagram</button>
+      <button class="bpt" data-plat="whatsapp" onclick="selectBioPlatform('whatsapp',this)">💬 WhatsApp</button>
+      <button class="bpt" data-plat="facebook" onclick="selectBioPlatform('facebook',this)">👥 Facebook</button>
+    </div>
+
+    <div class="bio-cat-tabs">
+      <button class="bct active" data-biocat="attitude" onclick="selectBioCat('attitude',this)">😤 Attitude</button>
+      <button class="bct" data-biocat="love" onclick="selectBioCat('love',this)">❤️ Love</button>
+      <button class="bct" data-biocat="sad" onclick="selectBioCat('sad',this)">💔 Sad</button>
+      <button class="bct" data-biocat="pro" onclick="selectBioCat('pro',this)">🏆 Pro</button>
+      <button class="bct" data-biocat="girls" onclick="selectBioCat('girls',this)">💖 Girls</button>
+      <button class="bct" data-biocat="boys" onclick="selectBioCat('boys',this)">💙 Boys</button>
+      <button class="bct" data-biocat="motivation" onclick="selectBioCat('motivation',this)">💪 Motivation</button>
+      <button class="bct" data-biocat="funny" onclick="selectBioCat('funny',this)">😂 Funny</button>
+      <button class="bct" data-biocat="royal" onclick="selectBioCat('royal',this)">👑 Royal</button>
+      <button class="bct" data-biocat="hacker" onclick="selectBioCat('hacker',this)">💻 Hacker</button>
+      <button class="bct" data-biocat="itc" onclick="selectBioCat('itc',this)">🌙 ITC</button>
+    </div>
+
+    <div class="bio-grid" id="bio-grid"></div>
+  </div>
+</section>
+
+<!-- CREATOR AI STUDIO -->
+<section class="section" id="creator">
+  <div class="container">
+    <div class="section-header">
+      <div class="studio-badge">🚀 Creator AI Studio</div>
+      <h2 class="section-title">AI Content Generator</h2>
+      <p class="section-sub">YouTube · Instagram · Facebook – Titles, Captions, Hashtags &amp; More</p>
+    </div>
+
+    <div class="creator-card">
+      <!-- Step 1 -->
+      <div class="creator-step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h3>Choose Platform</h3>
+          <div class="platform-btns">
+            <button class="plat-btn active" data-pl="youtube" onclick="selectPlatform('youtube',this)">▶️ YouTube</button>
+            <button class="plat-btn" data-pl="instagram" onclick="selectPlatform('instagram',this)">📸 Instagram</button>
+            <button class="plat-btn" data-pl="facebook" onclick="selectPlatform('facebook',this)">👥 Facebook</button>
+          </div>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="creator-step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h3>Content Type</h3>
+          <div class="type-grid">
+            <button class="type-btn active" data-type="gaming" onclick="selectType('gaming',this)">🎮 Gaming</button>
+            <button class="type-btn" data-type="vlog" onclick="selectType('vlog',this)">📹 Vlog</button>
+            <button class="type-btn" data-type="short" onclick="selectType('short',this)">⚡ Short Video</button>
+            <button class="type-btn" data-type="tutorial" onclick="selectType('tutorial',this)">📚 Tutorial</button>
+            <button class="type-btn" data-type="motivation" onclick="selectType('motivation',this)">💪 Motivation</button>
+            <button class="type-btn" data-type="reaction" onclick="selectType('reaction',this)">😱 Reaction</button>
+            <button class="type-btn" data-type="meme" onclick="selectType('meme',this)">😂 Meme</button>
+            <button class="type-btn" data-type="trending" onclick="selectType('trending',this)">📈 Trending</button>
+            <button class="type-btn" data-type="custom" onclick="selectType('custom',this)">✏️ Custom</button>
+          </div>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="creator-step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h3>Your Content Hint</h3>
+          <div class="hint-chips">
+            <span class="hint-chip" onclick="setHint(this)">Free Fire Headshot Tutorial</span>
+            <span class="hint-chip" onclick="setHint(this)">Funny BGMI Moments</span>
+            <span class="hint-chip" onclick="setHint(this)">Instagram Attitude Reel</span>
+            <span class="hint-chip" onclick="setHint(this)">Facebook Gaming Clip</span>
+            <span class="hint-chip" onclick="setHint(this)">PUBG Squad Gameplay</span>
+          </div>
+          <textarea id="content-hint" placeholder="What is your content about? e.g. Free Fire rank push gameplay" rows="3" maxlength="200"></textarea>
+          <div class="adv-toggles">
+            <label><input type="checkbox" id="tog-clickbait"> 🛡️ Clickbait Safe</label>
+            <label><input type="checkbox" id="tog-emoji"> 😊 Emoji Mode</label>
+            <label><input type="checkbox" id="tog-short"> ⚡ Short Title</label>
+            <label><input type="checkbox" id="tog-seo"> 📊 Long SEO</label>
+            <label><input type="checkbox" id="tog-engage"> 🔥 Engagement Booster</label>
+            <label><input type="checkbox" id="tog-cta"> 📣 Call-To-Action</label>
+          </div>
+        </div>
+      </div>
+      <!-- Step 4 -->
+      <div class="creator-step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h3>Generate Content</h3>
+          <button class="btn-gen-creator pulse-btn" onclick="generateCreatorContent()">
+            <span class="shine"></span>🚀 Generate AI Content
+          </button>
+        </div>
+      </div>
+
+      <!-- OUTPUT -->
+      <div class="creator-output hidden" id="creator-output">
+        <div class="out-header">
+          <h3>✨ Generated Content</h3>
+          <button class="btn-copy-all" onclick="copyAllContent()">📋 Copy All</button>
+        </div>
+        <div id="output-content"></div>
+        <div class="adv-features">
+          <h4>🔥 Advanced Creator Features</h4>
+          <div class="adv-grid">
+            <div class="adv-card">
+              <div class="adv-icon">🔥</div>
+              <div class="adv-title">Viral Title Templates</div>
+              <div id="viral-content" class="adv-cnt"></div>
+            </div>
+            <div class="adv-card">
+              <div class="adv-icon">📈</div>
+              <div class="adv-title">Trending Keywords</div>
+              <div id="keywords-content" class="adv-cnt"></div>
+            </div>
+            <div class="adv-card">
+              <div class="adv-icon">⚡</div>
+              <div class="adv-title">Hook Lines</div>
+              <div id="hooks-content" class="adv-cnt"></div>
+            </div>
+            <div class="adv-card">
+              <div class="adv-icon">📊</div>
+              <div class="adv-title">Hashtag Density Optimizer</div>
+              <div id="density-content" class="adv-cnt"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THUMBNAIL COMING SOON -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">🎨 Raj X Designer AI</h2>
+      <p class="section-sub">Thumbnail Generator – Coming Soon</p>
+    </div>
+    <div class="thumb-grid">
+      <div class="thumb-card"><div class="cs-badge">Coming Soon</div><div class="thumb-ico">📱</div><div class="thumb-t">Instagram Thumbnail</div><div class="thumb-s">1080×1080 AI Design</div></div>
+      <div class="thumb-card"><div class="cs-badge">Coming Soon</div><div class="thumb-ico">▶️</div><div class="thumb-t">YouTube Thumbnail</div><div class="thumb-s">1280×720 AI Design</div></div>
+      <div class="thumb-card"><div class="cs-badge">Coming Soon</div><div class="thumb-ico">👥</div><div class="thumb-t">Facebook Cover</div><div class="thumb-s">820×312 AI Design</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO ZONE -->
+<section class="section" id="promo">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">❤️ Join Our Community</h2>
+      <p class="section-sub">Stay updated with latest styles and tools</p>
+    </div>
+    <div class="promo-grid">
+      <a href="#" class="promo-card yt-card"><div class="promo-ico">▶️</div><div class="promo-info"><div class="promo-pl">YouTube</div><div class="promo-ac">Subscribe for tutorials</div></div><div class="promo-btn">Subscribe</div></a>
+      <a href="#" class="promo-card ig-card"><div class="promo-ico">📸</div><div class="promo-info"><div class="promo-pl">Instagram</div><div class="promo-ac">Follow for name styles</div></div><div class="promo-btn">Follow</div></a>
+      <a href="#" class="promo-card wa-card"><div class="promo-ico">💬</div><div class="promo-info"><div class="promo-pl">WhatsApp Channel</div><div class="promo-ac">Join for daily updates</div></div><div class="promo-btn">Join</div></a>
+      <a href="#" class="promo-card fb-card"><div class="promo-ico">👥</div><div class="promo-info"><div class="promo-pl">Facebook Page</div><div class="promo-ac">Follow our page</div></div><div class="promo-btn">Follow</div></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">🎮 GAME AURA BY RAJ</div>
+        <p class="footer-desc">Ultimate Gamer &amp; Creator AI Ecosystem. Stylish names, smart bios, and creator tools for every platform.</p>
+        <p class="footer-disc">We provide text customization and AI template tools only. All names are Unicode-based.</p>
+      </div>
+      <div>
+        <h4 class="footer-h">Quick Links</h4>
+        <div class="footer-links">
+          <a href="#names">Name Generator</a>
+          <a href="#bios">Bio Generator</a>
+          <a href="#creator">Creator Studio</a>
+          <a href="pages.html#how-to-use">How To Use</a>
+          <a href="pages.html#faq">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-h">Legal</h4>
+        <div class="footer-links">
+          <a href="pages.html#terms">Terms &amp; Conditions</a>
+          <a href="pages.html#privacy">Privacy Policy</a>
+          <a href="pages.html#disclaimer">Disclaimer</a>
+          <a href="pages.html#copyright">Copyright</a>
+          <a href="pages.html#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Game Aura by Raj. All Rights Reserved.</p>
+      <p>Made with ❤️ for Gamers &amp; Creators</p>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY BOTTOM NAV -->
+<nav class="sticky-nav">
+  <a href="#names" class="sn-item"><span>⚡</span><span>Names</span></a>
+  <a href="#bios" class="sn-item"><span>📝</span><span>Bios</span></a>
+  <a href="#creator" class="sn-item sn-center"><span>🚀</span><span>Studio</span></a>
+  <a href="pages.html#faq" class="sn-item"><span>❓</span><span>FAQ</span></a>
+  <a href="pages.html#contact" class="sn-item"><span>📬</span><span>Contact</span></a>
+</nav>
+
+<!-- FAB -->
+<button class="fab hidden" id="fab" onclick="scrollToTop()" aria-label="Back to top">↑</button>
+
+<!-- TOAST -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
